@@ -296,16 +296,20 @@ export default {
 
 h2 {
   text-align: center;
-  margin-bottom: 2rem;
-  color: #333;
+  margin-bottom: 1.5rem;
+  color: #1d1d1f;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
+/* Search Section */
 .search-section {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  margin-bottom: 2rem;
+  background: #ffffff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
 }
 
 .filter-section {
@@ -317,80 +321,100 @@ h2 {
 }
 
 .filter-section label {
-  font-weight: bold;
-  color: #666;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #86868b;
 }
 
 .select-input {
   padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #1d1d1f;
+  background: #f5f5f7;
   cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
 }
 
+.select-input:hover {
+  background: #ebebed;
+}
+
+.select-input:focus {
+  border-color: #007aff;
+  background: #ffffff;
+}
+
+/* Empty State */
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
-  color: #666;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  color: #86868b;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
+.empty-state p {
+  font-size: 0.9375rem;
+}
+
+/* Palettes Grid */
 .palettes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .palette-card {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  transition: transform 0.2s;
+  transition: all 0.25s ease;
 }
 
 .palette-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .palette-header {
-  padding: 1rem;
+  padding: 1rem 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .palette-header h3 {
   margin: 0;
-  color: #333;
-  font-size: 1.1rem;
+  color: #1d1d1f;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .edit-name-input {
   flex: 1;
-  padding: 0.5rem;
-  border: 2px solid #0d9488;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: bold;
-}
-
-.edit-name-input:focus {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #007aff;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1d1d1f;
   outline: none;
 }
 
 .favorite-button {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s ease;
+  padding: 0.25rem;
 }
 
 .favorite-button:hover {
@@ -399,13 +423,13 @@ h2 {
 
 .palette-colors {
   display: flex;
-  height: 100px;
+  height: 80px;
 }
 
 .color-strip {
   flex: 1;
   cursor: pointer;
-  transition: flex 0.3s;
+  transition: flex 0.3s ease;
 }
 
 .color-strip:hover {
@@ -413,72 +437,110 @@ h2 {
 }
 
 .palette-meta {
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 1.25rem;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .meta-item {
-  font-size: 0.8rem;
-  padding: 0.25rem 0.5rem;
-  background: #f0f0f0;
-  border-radius: 4px;
-  color: #666;
+  font-size: 0.6875rem;
+  padding: 0.25rem 0.625rem;
+  background: #f5f5f7;
+  border-radius: 6px;
+  color: #86868b;
+  font-weight: 500;
+  text-transform: capitalize;
 }
 
 .palette-actions {
-  padding: 1rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto;
+  padding: 0.875rem 1.25rem;
+  display: flex;
   gap: 0.5rem;
 }
 
 .action-button {
-  padding: 0.5rem;
+  flex: 1;
+  padding: 0.5rem 0.75rem;
   border: none;
-  border-radius: 6px;
-  font-weight: bold;
+  border-radius: 8px;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform 0.2s;
-  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
 }
 
 .action-button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+}
+
+.action-button:active {
+  transform: scale(0.98);
 }
 
 .action-button.edit {
-  background: #ffc107;
-  color: #333;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.action-button.edit:hover {
+  background: #ebebed;
 }
 
 .action-button.share {
-  background: #14b8a6;
-  color: white;
+  background: #007aff;
+  color: #ffffff;
+}
+
+.action-button.share:hover {
+  background: #0056b3;
 }
 
 .action-button.delete {
-  background: #dc3545;
-  color: white;
+  background: #fff0f0;
+  color: #ff3b30;
 }
 
+.action-button.delete:hover {
+  background: #ffe5e5;
+}
+
+/* Statistics */
 .statistics {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #ffffff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   text-align: center;
 }
 
 .statistics h3 {
-  margin-bottom: 1rem;
-  color: #333;
+  margin-bottom: 0.75rem;
+  color: #1d1d1f;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .statistics p {
-  color: #666;
-  margin: 0.5rem 0;
+  color: #86868b;
+  margin: 0.375rem 0;
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .palettes-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .filter-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 </style>

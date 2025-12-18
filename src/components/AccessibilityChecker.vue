@@ -116,49 +116,56 @@ export default {
 
 <style scoped>
 .accessibility-section {
-  background: white;
+  background: #ffffff;
   padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  margin-bottom: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
 }
 
 h3 {
   margin-bottom: 1rem;
-  color: #333;
-  font-size: 1.2rem;
+  color: #1d1d1f;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .no-data {
   text-align: center;
-  color: #666;
+  color: #86868b;
   padding: 2rem;
+  font-size: 0.875rem;
 }
 
 .contrast-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
 }
 
 .contrast-item {
-  border: 1px solid #eee;
-  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
   padding: 1rem;
-  background: #f9f9f9;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.contrast-item:hover {
+  background: #f5f5f7;
 }
 
 .color-pair {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .color-box {
   flex: 1;
-  height: 40px;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  height: 36px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .contrast-info {
@@ -166,35 +173,38 @@ h3 {
 }
 
 .contrast-ratio {
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 0.375rem;
+  font-size: 0.8125rem;
 }
 
 .wcag-level {
-  font-size: 0.9rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  font-size: 0.6875rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
   display: inline-block;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .wcag-level.aaa {
-  background: #28a745;
-  color: white;
+  background: #e8f8ef;
+  color: #1a7f4b;
 }
 
 .wcag-level.aa {
-  background: #0d9488;
-  color: white;
+  background: #e5f4ff;
+  color: #0066cc;
 }
 
 .wcag-level.a {
-  background: #ffc107;
-  color: #333;
+  background: #fff8e5;
+  color: #996600;
 }
 
 .wcag-level.fail {
-  background: #dc3545;
-  color: white;
+  background: #fff0f0;
+  color: #cc3333;
 }
 </style>

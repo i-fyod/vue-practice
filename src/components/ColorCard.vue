@@ -81,60 +81,66 @@ export default {
 
 <style scoped>
 .color-card {
-  background: white;
-  border-radius: 8px;
+  background: #ffffff;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  transition: transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
   cursor: pointer;
 }
 
 .color-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .color-preview {
-  height: 150px;
+  height: 140px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-end;
   position: relative;
+  padding: 0.625rem;
 }
 
 .lock-button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.95);
   border: none;
-  border-radius: 6px;
-  padding: 0.5rem;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  font-size: 1rem;
-  transition: all 0.2s;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .lock-button:hover {
-  background: rgba(255,255,255,1);
+  background: #ffffff;
   transform: scale(1.1);
 }
 
 .color-info {
-  padding: 1rem;
+  padding: 0.875rem;
   text-align: center;
+  background: #ffffff;
 }
 
 .color-value {
-  font-size: 0.85rem;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 0.25rem;
-  font-family: monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 0.125rem;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  letter-spacing: 0.02em;
 }
 
 .color-hint {
-  font-size: 0.7rem;
-  color: #666;
+  font-size: 0.6875rem;
+  color: #aeaeb2;
+  font-weight: 400;
 }
 </style>

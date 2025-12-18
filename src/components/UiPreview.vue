@@ -98,77 +98,108 @@ export default {
 
 <style scoped>
 .ui-preview {
-  background: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .ui-preview > h3 {
-  margin-bottom: 1.5rem;
-  color: #333;
+  margin-bottom: 1.25rem;
+  color: #1d1d1f;
   text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .preview-section {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.preview-section:last-child {
+  margin-bottom: 0;
 }
 
 .preview-section h4 {
-  margin-bottom: 1rem;
-  color: #666;
+  margin-bottom: 0.75rem;
+  color: #86868b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .preview-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .preview-button {
-  padding: 0.75rem 1.5rem;
+  padding: 0.625rem 1.25rem;
   border: none;
-  border-radius: 6px;
-  font-weight: bold;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: all 0.2s ease;
 }
 
 .preview-button:hover {
-  transform: translateY(-2px);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.preview-button:active {
+  transform: scale(0.98);
 }
 
 .preview-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
 }
 
 .preview-card {
-  background: #f9f9f9;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border-left: 4px solid;
+  background: #fafafa;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border-left: 3px solid;
+  transition: all 0.2s ease;
+}
+
+.preview-card:hover {
+  background: #f5f5f7;
 }
 
 .preview-card h5 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .preview-card p {
-  color: #666;
-  font-size: 0.9rem;
+  color: #86868b;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .preview-typography h1 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.375rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .preview-typography h2 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.375rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .preview-typography p {
   line-height: 1.6;
+  font-size: 0.875rem;
 }
 </style>

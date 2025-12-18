@@ -148,17 +148,19 @@ export default {
 
 <style scoped>
 .color-wheel-container {
-  background: white;
+  background: #ffffff;
   padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  margin-bottom: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
 }
 
 h3 {
   margin-bottom: 1rem;
-  color: #333;
+  color: #1d1d1f;
   text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .wheel-wrapper {
@@ -168,7 +170,7 @@ h3 {
 }
 
 .color-wheel {
-  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
 }
 
 .wheel-segment {
@@ -177,16 +179,17 @@ h3 {
 
 .color-marker {
   cursor: pointer;
-  transition: r 0.2s, stroke-width 0.2s;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 .color-marker:hover {
-  r: 11;
+  r: 12;
 }
 
 .wheel-legend p {
-  color: #666;
-  font-size: 0.85rem;
+  color: #86868b;
+  font-size: 0.8125rem;
   margin: 0.25rem 0;
 }
 </style>

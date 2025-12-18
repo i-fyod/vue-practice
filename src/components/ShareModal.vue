@@ -144,37 +144,34 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.2s ease;
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .modal-content {
-  background: white;
-  border-radius: 8px;
-  max-width: 500px;
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 480px;
   width: 90%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
   animation: slideUp 0.3s ease;
 }
 
 @keyframes slideUp {
   from {
-    transform: translateY(50px);
+    transform: translateY(20px);
     opacity: 0;
   }
   to {
@@ -187,26 +184,35 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
-  border-bottom: 1px solid #eee;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .modal-header h3 {
   margin: 0;
-  color: #333;
+  color: #1d1d1f;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .close-button {
-  background: none;
+  background: #f5f5f7;
   border: none;
-  font-size: 2rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.25rem;
   cursor: pointer;
-  color: #999;
-  transition: color 0.2s;
+  color: #86868b;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .close-button:hover {
-  color: #333;
+  background: #ebebed;
+  color: #1d1d1f;
 }
 
 .modal-body {
@@ -215,33 +221,39 @@ export default {
 
 .palette-preview {
   display: flex;
-  height: 80px;
-  border-radius: 8px;
+  height: 64px;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .color-strip {
   flex: 1;
+  transition: flex 0.2s ease;
+}
+
+.color-strip:hover {
+  flex: 1.3;
 }
 
 .palette-name {
   text-align: center;
-  font-weight: bold;
-  color: #333;
+  font-weight: 600;
+  color: #1d1d1f;
   margin-bottom: 1.5rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .share-link-section {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .share-link-section label {
   display: block;
-  font-weight: bold;
-  color: #666;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #86868b;
   margin-bottom: 0.5rem;
 }
 
@@ -252,32 +264,47 @@ export default {
 
 .share-input {
   flex: 1;
-  padding: 0.75rem;
-  border: 2px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-family: monospace;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.share-input:focus {
+  border-color: #007aff;
+  background: #ffffff;
 }
 
 .copy-link-button {
-  padding: 0.75rem 1rem;
-  background: #0d9488;
-  color: white;
+  padding: 0.625rem 1rem;
+  background: #007aff;
+  color: #ffffff;
   border: none;
-  border-radius: 6px;
-  font-weight: bold;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s;
+  transition: all 0.2s ease;
 }
 
 .copy-link-button:hover {
-  background: #0f766e;
+  background: #0056b3;
+}
+
+.copy-link-button:active {
+  transform: scale(0.98);
 }
 
 .social-share p {
-  font-weight: bold;
-  color: #666;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #86868b;
   margin-bottom: 0.75rem;
 }
 </style>
