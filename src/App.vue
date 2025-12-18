@@ -129,9 +129,9 @@ export default {
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f5f5f5;
-  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: #fafbfc;
+  color: #24292e;
   line-height: 1.6;
 }
 
@@ -142,20 +142,23 @@ body {
 }
 
 .app-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0d9488;
   color: white;
   padding: 2rem;
   text-align: center;
+  border-bottom: 3px solid #0f766e;
 }
 
 .app-header h1 {
   margin-bottom: 0.5rem;
   font-size: 2.5rem;
+  font-weight: 600;
 }
 
 .app-header p {
   opacity: 0.9;
   font-size: 1.1rem;
+  font-weight: 300;
 }
 
 .navigation {
@@ -164,29 +167,29 @@ body {
   gap: 1rem;
   padding: 1.5rem;
   background-color: white;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border-bottom: 1px solid #e1e4e8;
   flex-wrap: wrap;
 }
 
 .nav-button {
   padding: 0.75rem 1.5rem;
-  border: 2px solid #667eea;
+  border: 2px solid #0d9488;
   background-color: transparent;
-  color: #667eea;
-  border-radius: 25px;
+  color: #0d9488;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 1rem;
-  transition: all 0.3s ease;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
 .nav-button:hover {
-  background-color: #667eea;
+  background-color: #0d9488;
   color: white;
-  transform: translateY(-2px);
 }
 
 .nav-button.active {
-  background-color: #667eea;
+  background-color: #0d9488;
   color: white;
 }
 
@@ -199,10 +202,11 @@ body {
 }
 
 .app-footer {
-  background-color: #333;
-  color: white;
+  background-color: #24292e;
+  color: #959da5;
   text-align: center;
   padding: 1rem;
   margin-top: auto;
+  font-size: 0.9rem;
 }
 </style>

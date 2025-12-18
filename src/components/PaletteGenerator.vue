@@ -373,8 +373,8 @@ h2 {
 .control-panel {
   background: white;
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -412,18 +412,19 @@ h2 {
 
 .generate-button {
   padding: 0.75rem 2rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0d9488;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background 0.2s;
 }
 
 .generate-button:hover {
   transform: translateY(-2px);
+  background: #0f766e;
 }
 
 .palette-section {
@@ -457,44 +458,46 @@ h2 {
   flex: 1;
   padding: 0.75rem;
   border: 2px solid #ddd;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1rem;
 }
 
 .palette-name-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #0d9488;
 }
 
 .save-button {
   padding: 0.75rem 1.5rem;
-  background: #28a745;
+  background: #0d9488;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background 0.2s;
   white-space: nowrap;
 }
 
 .save-button:hover {
   transform: translateY(-2px);
+  background: #0f766e;
 }
 
 .share-button {
   padding: 0.75rem 1.5rem;
-  background: #17a2b8;
+  background: #14b8a6;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background 0.2s;
   white-space: nowrap;
 }
 
 .share-button:hover {
   transform: translateY(-2px);
+  background: #0d9488;
 }
 </style>

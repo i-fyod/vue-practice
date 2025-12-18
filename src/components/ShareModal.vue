@@ -163,7 +163,7 @@ export default {
 
 .modal-content {
   background: white;
-  border-radius: 12px;
+  border-radius: 8px;
   max-width: 500px;
   width: 90%;
   max-height: 90vh;
@@ -254,17 +254,17 @@ export default {
   flex: 1;
   padding: 0.75rem;
   border: 2px solid #ddd;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.9rem;
   font-family: monospace;
 }
 
 .copy-link-button {
   padding: 0.75rem 1rem;
-  background: #667eea;
+  background: #0d9488;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
   white-space: nowrap;
@@ -272,7 +272,7 @@ export default {
 }
 
 .copy-link-button:hover {
-  background: #5568d3;
+  background: #0f766e;
 }
 
 .social-share p {

@@ -251,8 +251,8 @@ h2 {
 .palette-selector {
   background: white;
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   margin-bottom: 2rem;
 }
 
@@ -275,7 +275,7 @@ h2 {
 
 .select-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #0d9488;
 }
 
 .empty-state {
@@ -283,17 +283,17 @@ h2 {
   padding: 4rem 2rem;
   color: #666;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .palette-preview {
   display: flex;
   height: 120px;
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: hidden;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .color-block {
@@ -331,8 +331,8 @@ h2 {
 .format-section {
   background: white;
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .format-section h3 {
@@ -356,24 +356,25 @@ h2 {
 .copy-button {
   width: 100%;
   padding: 0.75rem;
-  background: #667eea;
+  background: #0d9488;
   color: white;
   border: none;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background 0.2s;
 }
 
 .copy-button:hover {
   transform: translateY(-2px);
+  background: #0f766e;
 }
 
 .ui-preview {
   background: white;
   padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .ui-preview > h3 {

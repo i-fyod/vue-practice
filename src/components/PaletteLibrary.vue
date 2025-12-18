@@ -303,8 +303,8 @@ h2 {
 .search-section {
   background: white;
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   margin-bottom: 2rem;
 }
 
@@ -334,8 +334,8 @@ h2 {
   padding: 4rem 2rem;
   color: #666;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .palettes-grid {
@@ -347,15 +347,15 @@ h2 {
 
 .palette-card {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   overflow: hidden;
   transition: transform 0.2s;
 }
 
 .palette-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .palette-header {
@@ -375,7 +375,7 @@ h2 {
 .edit-name-input {
   flex: 1;
   padding: 0.5rem;
-  border: 2px solid #667eea;
+  border: 2px solid #0d9488;
   border-radius: 6px;
   font-size: 1rem;
   font-weight: bold;
@@ -455,7 +455,7 @@ h2 {
 }
 
 .action-button.share {
-  background: #17a2b8;
+  background: #14b8a6;
   color: white;
 }
 
@@ -467,8 +467,8 @@ h2 {
 .statistics {
   background: white;
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   text-align: center;
 }
 

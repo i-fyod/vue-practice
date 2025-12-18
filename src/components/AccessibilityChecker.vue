@@ -118,8 +118,8 @@ export default {
 .accessibility-section {
   background: white;
   padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   margin-bottom: 2rem;
 }
 
@@ -184,7 +184,7 @@ h3 {
 }
 
 .wcag-level.aa {
-  background: #17a2b8;
+  background: #0d9488;
   color: white;
 }
 

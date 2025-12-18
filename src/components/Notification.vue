@@ -21,11 +21,11 @@ export default {
   position: fixed;
   top: 20px;
   right: 20px;
-  background: #28a745;
+  background: #0d9488;
   color: white;
   padding: 1rem 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   z-index: 1000;
   animation: slideIn 0.3s ease;
 }

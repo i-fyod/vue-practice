@@ -61,14 +61,14 @@ export default {
   width: 100%;
   padding: 0.75rem 2.5rem 0.75rem 1rem;
   border: 2px solid #ddd;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #0d9488;
 }
 
 .clear-btn {
