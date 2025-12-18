@@ -60,6 +60,8 @@
 
       <AccessibilityChecker :colors="colors" />
 
+      <UiPreview v-if="colors.length > 0" :colors="colors" />
+
       <div class="action-section">
         <div class="save-section">
           <input
@@ -95,6 +97,7 @@ import ColorWheel from './ColorWheel.vue'
 import AccessibilityChecker from './AccessibilityChecker.vue'
 import ShareModal from './ShareModal.vue'
 import Notification from './Notification.vue'
+import UiPreview from './UiPreview.vue'
 
 export default {
   name: 'PaletteGenerator',
@@ -103,7 +106,8 @@ export default {
     ColorWheel,
     AccessibilityChecker,
     ShareModal,
-    Notification
+    Notification,
+    UiPreview
   },
   props: {
     loadedPalette: {

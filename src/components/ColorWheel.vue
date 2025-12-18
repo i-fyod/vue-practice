@@ -7,12 +7,39 @@
           :height="size"
           class="color-wheel"
       >
-        <g v-for="i in segments" :key="i">
+        <!-- Сегменты круга -->
+        <g v-for="i in segments" :key="`seg-${i}`">
           <path
               :d="createSegmentPath(i)"
               :fill="getSegmentColor(i)"
               class="wheel-segment"
           />
+        </g>
+
+        <!-- Отметки цветов палитры -->
+        <g v-for="(color, index) in colors" :key="`color-${index}`">
+          <circle
+              :cx="getColorPosition(color).x"
+              :cy="getColorPosition(color).y"
+              :r="selectedColorIndex === index ? 10 : 8"
+              :fill="getHex(color)"
+              :stroke="selectedColorIndex === index ? '#0d9488' : 'white'"
+              :stroke-width="selectedColorIndex === index ? 3 : 2"
+              class="color-marker"
+              @click="selectColor(index)"
+          />
+          <text
+              :x="getColorPosition(color).x"
+              :y="getColorPosition(color).y + 1"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              font-size="10"
+              font-weight="bold"
+              fill="white"
+              pointer-events="none"
+          >
+            {{ index + 1 }}
+          </text>
         </g>
       </svg>
     </div>
@@ -29,12 +56,17 @@ export default {
       type: Array,
       required: true
     },
+    selectedColorIndex: {
+      type: Number,
+      default: -1
+    },
     size: {
       type: Number,
       default: 250
     }
   },
-  setup(props) {
+  emits: ['select-color'],
+  setup(props, { emit }) {
     const segments = 360
     const center = computed(() => props.size / 2)
     const radius = computed(() => props.size / 2 - 10)
@@ -91,22 +123,28 @@ export default {
       return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase()
     }
 
-    const getHex = (color) => {
-      return hslToHex(color.h, color.s, color.l)
-    }
+     const getHex = (color) => {
+       return hslToHex(color.h, color.s, color.l)
+     }
 
-    return {
-      segments,
-      center,
-      radius,
-      createSegmentPath,
-      getSegmentColor,
-      getColorPosition,
-      getHex
-    }
-  }
-}
-</script>
+     const selectColor = (index) => {
+       emit('select-color', index)
+     }
+
+     return {
+       segments,
+       center,
+       radius,
+       selectedColorIndex: computed(() => props.selectedColorIndex),
+       createSegmentPath,
+       getSegmentColor,
+       getColorPosition,
+       getHex,
+       selectColor
+     }
+   }
+ }
+ </script>
 
 <style scoped>
 .color-wheel-container {
@@ -135,6 +173,15 @@ h3 {
 
 .wheel-segment {
   pointer-events: none;
+}
+
+.color-marker {
+  cursor: pointer;
+  transition: r 0.2s, stroke-width 0.2s;
+}
+
+.color-marker:hover {
+  r: 11;
 }
 
 .wheel-legend p {

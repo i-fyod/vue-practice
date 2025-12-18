@@ -3,11 +3,24 @@
     <h2>Экспорт палитры</h2>
 
     <div class="palette-selector">
+      <div class="selector-controls">
+        <div class="filter-section">
+          <label>
+            <input
+                type="checkbox"
+                v-model="showOnlyFavorites"
+                class="favorites-checkbox"
+            />
+            Только избранные
+          </label>
+        </div>
+      </div>
+
       <label>Выберите палитру для экспорта:</label>
       <select v-model="selectedPaletteId" class="select-input">
         <option :value="null" disabled>-- Выберите палитру --</option>
         <option
-            v-for="palette in savedPalettes"
+            v-for="palette in filteredPalettes"
             :key="palette.id"
             :value="palette.id"
         >
@@ -59,50 +72,6 @@
           </button>
         </div>
       </div>
-
-      <div class="ui-preview">
-        <h3>Превью в UI компонентах</h3>
-
-        <div class="preview-section">
-          <h4>Кнопки</h4>
-          <div class="preview-buttons">
-            <button
-                v-for="(color, index) in selectedPalette.colors.slice(0, 3)"
-                :key="index"
-                class="preview-button"
-                :style="{ background: getHex(color), color: getTextColor(color) }"
-            >
-              Кнопка {{ index + 1 }}
-            </button>
-          </div>
-        </div>
-
-        <div class="preview-section">
-          <h4>Карточки</h4>
-          <div class="preview-cards">
-            <div
-                v-for="(color, index) in selectedPalette.colors.slice(0, 3)"
-                :key="index"
-                class="preview-card"
-                :style="{ borderLeftColor: getHex(color) }"
-            >
-              <h5 :style="{ color: getHex(color) }">Карточка {{ index + 1 }}</h5>
-              <p>Пример текста в карточке с акцентным цветом</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="preview-section">
-          <h4>Типографика</h4>
-          <div class="preview-typography">
-            <h1 :style="{ color: getHex(selectedPalette.colors[0]) }">Заголовок H1</h1>
-            <h2 :style="{ color: getHex(selectedPalette.colors[1]) }">Заголовок H2</h2>
-            <p :style="{ color: getHex(selectedPalette.colors[2]) }">
-              Пример параграфа текста с использованием цвета из палитры
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
 
     <Notification v-if="notification" :message="notification" />
@@ -131,6 +100,22 @@ export default {
   setup(props) {
     const notification = ref('')
     const selectedPaletteId = ref(null)
+    const showOnlyFavorites = ref(false)
+    const favorites = ref([])
+
+    const loadFavorites = () => {
+      const saved = localStorage.getItem('favoritePalettes')
+      if (saved) {
+        favorites.value = JSON.parse(saved)
+      }
+    }
+
+    const filteredPalettes = computed(() => {
+      if (!showOnlyFavorites.value) {
+        return props.savedPalettes
+      }
+      return props.savedPalettes.filter(p => favorites.value.includes(p.id))
+    })
 
     const selectedPalette = computed(() => {
       if (!selectedPaletteId.value) return null
@@ -171,6 +156,8 @@ export default {
     const formatDate = (dateString) => {
       return new Date(dateString).toLocaleDateString('ru-RU')
     }
+
+    loadFavorites()
 
     const cssVariablesCode = computed(() => {
       if (!selectedPalette.value) return ''
@@ -222,6 +209,8 @@ export default {
     return {
       notification,
       selectedPaletteId,
+      showOnlyFavorites,
+      filteredPalettes,
       selectedPalette,
       getHex,
       getTextColor,
@@ -254,6 +243,32 @@ h2 {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   margin-bottom: 2rem;
+}
+
+.selector-controls {
+  margin-bottom: 1rem;
+}
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filter-section label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  color: #666;
+  cursor: pointer;
+}
+
+.favorites-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #0d9488;
 }
 
 .palette-selector label {
@@ -368,80 +383,5 @@ h2 {
 .copy-button:hover {
   transform: translateY(-2px);
   background: #0f766e;
-}
-
-.ui-preview {
-  background: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.ui-preview > h3 {
-  margin-bottom: 1.5rem;
-  color: #333;
-  text-align: center;
-}
-
-.preview-section {
-  margin-bottom: 2rem;
-}
-
-.preview-section h4 {
-  margin-bottom: 1rem;
-  color: #666;
-}
-
-.preview-buttons {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.preview-button {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.preview-button:hover {
-  transform: translateY(-2px);
-}
-
-.preview-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-.preview-card {
-  background: #f9f9f9;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border-left: 4px solid;
-}
-
-.preview-card h5 {
-  margin-bottom: 0.5rem;
-}
-
-.preview-card p {
-  color: #666;
-  font-size: 0.9rem;
-}
-
-.preview-typography h1 {
-  margin-bottom: 0.5rem;
-}
-
-.preview-typography h2 {
-  margin-bottom: 0.5rem;
-}
-
-.preview-typography p {
-  line-height: 1.6;
 }
 </style>
