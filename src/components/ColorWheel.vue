@@ -91,7 +91,7 @@ export default {
     }
 
     const getColorPosition = (color) => {
-      const angle = (color.h - 90) * Math.PI / 180
+      const angle = color.h * Math.PI / 180
       const distance = radius.value * 0.7
 
       return {
